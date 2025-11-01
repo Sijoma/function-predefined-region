@@ -1,0 +1,18 @@
+apiVersion: apiextensions.crossplane.io/v1
+kind: Composition
+metadata:
+  name: function-predefined-region
+spec:
+  compositeTypeRef:
+    apiVersion: sijoma.crossplane.io/v1
+    kind: XR
+  mode: Pipeline
+  pipeline:
+  - step: determine-predefined-region
+    functionRef:
+      name: function-predefined-region
+    input:
+      apiVersion: sijoma.fn.crossplane.io/v1beta1
+      kind: Input
+      primaryField: spec.primary
+      secondaryField: spec.secondary

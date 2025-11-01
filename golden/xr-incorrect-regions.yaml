@@ -1,0 +1,29 @@
+---
+apiVersion: sijoma.crossplane.io/v1
+kind: XR
+metadata:
+  name: example-xr
+spec:
+  primary: EUROPE-WEST1
+  secondary: ASIA-WEST2
+status:
+  conditions:
+  - lastTransitionTime: "2024-01-01T00:00:00Z"
+    reason: Available
+    status: "True"
+    type: Ready
+  - lastTransitionTime: "2024-01-01T00:00:00Z"
+    reason: Success
+    status: "True"
+    type: FunctionSuccess
+---
+apiVersion: render.crossplane.io/v1beta1
+kind: Result
+message: 'Run with input "spec.primary":"EUROPE-WEST1", "spec.secondary":"ASIA-WEST2",
+  Result: !'
+severity: SEVERITY_NORMAL
+step: determine-predefined-region
+---
+apiVersion: render.crossplane.io/v1beta1
+fields: null
+kind: Context

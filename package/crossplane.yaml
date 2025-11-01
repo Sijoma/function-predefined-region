@@ -1,0 +1,18 @@
+---
+apiVersion: meta.pkg.crossplane.io/v1beta1
+kind: Function
+metadata:
+  name: function-predefined-region
+  annotations:
+    meta.crossplane.io/maintainer: Simon Zengerling
+    meta.crossplane.io/source: github.com/sijoma/function-predefined-region
+    meta.crossplane.io/license: Apache-2.0
+    meta.crossplane.io/description: |
+      compute GCP predefined region from primary/secondary to list
+      https://docs.cloud.google.com/storage/docs/locations#predefined
+    meta.crossplane.io/readme: |
+      compute GCP predefined region from primary/secondary to list
+      https://docs.cloud.google.com/storage/docs/locations#predefined
+spec:
+  crossplane:
+    version: ">=v1.14.0-up.1"
